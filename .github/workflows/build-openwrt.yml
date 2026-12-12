@@ -132,7 +132,7 @@ jobs:
     - name: Upload firmware to Artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: OpenWrt_x86_ESXi_DIY${{ env.FILE_DATE }}
+        name: OpenWrt_x86_ESXi_DIY_${{ env.FILE_DATE }}
         path: firmware/
         if-no-files-found: error
         retention-days: 7
@@ -141,7 +141,7 @@ jobs:
       run: |
         mkdir -p release
         cd firmware
-        zip -r "$GITHUB_WORKSPACE/release/OpenWrt_ESXi_DIY_${{ env.FILE_DATE }}.zip" .
+        zip -r "$GITHUB_WORKSPACE/release/OpenWrt_x86_ESXi_DIY_${{ env.FILE_DATE }}.zip" .
         ls -lh "$GITHUB_WORKSPACE/release"
 
     - name: Deploy to Server
@@ -156,7 +156,7 @@ jobs:
         ARGS: "-rlgoDzvc -i"
         SCRIPT_AFTER: |
           cd "/www/wwwroot/${{ secrets.REMOTE_HOST }}/OpenWrt/"
-          ls -1 OpenWrt_ESXi_DIY_*.zip | sort -r | tail -n +4 | xargs -r rm -f
+          ls -1 OpenWrt_x86_ESXi_DIY_*.zip | sort -r | tail -n +4 | xargs -r rm -f
           ls -lh
 
     - name: Delete old workflow runs
